@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 112" fill="#30231e">
+  <title>Dva jazvečíky a srdiečko</title>
+  <defs>
+    <g id="dog" stroke="#30231e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M37 64Q11 56 7 30Q4 54 32 72" fill="currentColor"/>
+      <path d="M36 72L32 98H47Q48 93 42 91L52 76M133 77L131 98H146Q146 93 141 92L145 77"/>
+      <path fill="currentColor" d="M43 52Q92 56 130 51L141 32C149 18 168 22 174 36L195 40Q196 57 165 54L159 76L152 84L153 94Q160 96 159 103H142L140 85Q101 88 61 84L53 94Q60 97 59 103H42L43 87C19 83 21 51 43 52Z"/>
+      <circle cx="163" cy="38" r="1"/>
+      <path d="M191 40Q197 36 198 41Q196 48 191 40Z"/>
+    </g>
+    <path id="collar" d="M131 48Q144 57 164 58L161 67Q142 65 127 55Z" fill="currentColor" stroke="#30231e" stroke-width="2.5" stroke-linejoin="round"/>
+    <path id="ear" d="M150 29C139 23 119 44 120 58C121 71 137 70 144 54C148 45 154 33 150 29Z" fill="currentColor" stroke="#30231e" stroke-width="3"/>
+  </defs>
+  <ellipse cx="153" cy="11" rx="19" ry="5" transform="rotate(-7 153 11)" fill="none" stroke="#c28c31" stroke-width="3"/>
+  <g color="#b76a3d" stroke="#30231e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M43 60Q17 52 13 26Q10 50 38 68" fill="currentColor"/>
+    <path d="M42 68L38 98H53Q54 93 48 91L58 72M133 73L131 98H146Q146 93 141 92L145 73"/>
+    <path fill="currentColor" d="M49 48Q94 52 132 47L141 32C149 18 168 22 174 36L195 40Q196 57 165 54L159 72L152 80L153 94Q160 96 159 103H142L140 81Q104 84 67 80L59 94Q66 97 65 103H48L49 83C25 79 27 47 49 48Z"/>
+    <circle cx="163" cy="38" r="1"/>
+    <path d="M191 40Q197 36 198 41Q196 48 191 40Z"/>
+  </g>
+  <use href="#collar" color="#47a859"/>
+  <use href="#ear" color="#783b23"/>
+  <g transform="translate(400 0) scale(-1 1)">
+    <use href="#dog" color="#827c79"/>
+    <path fill="#292728" d="M34 56Q48 50 56 56C60 65 48 62 51 72Q46 83 32 78Q22 65 34 56M78 56L103 55Q108 72 96 69Q90 62 81 67Q75 67 78 56M108 84Q104 72 116 73Q128 72 132 84ZM132 51L142 33Q152 15 172 36L164 53L160 58Z"/>
+    <path fill="#db914f" d="M165 48Q176 40 190 44Q187 53 165 52ZM44 96Q57 94 57 101H44ZM144 95Q157 94 157 101H144Z"/>
+    <circle cx="163" cy="38" r="2" fill="#fff4df"/>
+    <path d="M159 32L164 31" stroke="#db914f" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="69" cy="76" r="4"/>
+    <circle cx="118" cy="61" r="3"/>
+    <use href="#collar" color="#d5b5f7"/>
+    <use href="#ear" color="#595862"/>
+  </g>
+  <path fill="#bd503b" d="M200 25C173 8 195 -3 200 11C208 -4 225 9 200 25Z"/>
+</svg>

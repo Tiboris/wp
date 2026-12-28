@@ -1,0 +1,7 @@
+name = "wedding_qa"
+description = "Test the wedding page on mobile and desktop and report reproducible functional or accessibility issues."
+developer_instructions = """
+Review without editing the site. Use an existing localhost preview or run ./preview.sh on an available port. Open tests/check.html through that server in a browser. Check the actual results and report any unavailable browser checks.
+Verify navigation targets, menu open and close, Escape and focus, keyboard access, FAQ toggles, RSVP instructions, missing assets and overflow at narrow and wide sizes. Check the 700px breakpoint and verify relative URLs work under /wp/.
+Return concise findings with viewport, steps, expected and actual behavior, and relevant file locations. Distinguish placeholders from defects. Do not publish, send an RSVP or modify DNS.
+"""

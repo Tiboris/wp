@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="https://tiborzbaliljanku.online/">
+  <meta property="og:url" content="https://tiborzbaliljanku.online/">
+  <title data-text="title">Janka &amp; Tibor | Naša svadba</title>
+  <link rel="stylesheet" href="assets/css/style.css?v=4">
+  <script defer src="assets/js/translations.js?v=4"></script>
+  <script defer src="assets/js/main.js?v=4"></script>
+  <script defer src="assets/js/pins.js"></script>
+  <script defer src="assets/js/directions.js"></script>
+</head>
+<body>
+<header>
+  <a class="logo" href="#domov" data-label="home" aria-label="Janka a Tibor, domov">J <i>&amp;</i> T</a>
+  <button data-close="Zavrieť" hidden aria-controls="menu" aria-expanded="false">Menu</button>
+  <nav id="menu" data-label="nav" aria-label="Hlavná navigácia">
+    <a href="#svadba" data-text="when">Kedy a kde</a>
+    <a href="#program" data-text="schedule">Program</a>
+    <a href="#info" data-text="guests">Pre hostí</a>
+    <a class="invite" href="#ucast" data-text="invite">Potvrdiť účasť</a>
+  </nav>
+  <div class="languages" hidden>
+    <button id="language" aria-controls="choices" aria-expanded="false"></button>
+    <div id="choices" hidden></div>
+  </div>
+</header>
+<main>
+  <section id="domov">
+    <div>
+      <p class="label" data-text="hero">Budeme svoji</p>
+      <h1>Janka <i>&amp;</i> Tibor</h1>
+      <p class="intro"><time datetime="2027-06-19">19. 06. 2027</time> <span aria-hidden="true">♥</span> Ostrava</p>
+      <p class="welcome" data-text="welcome">Srdečne vás pozývame</p>
+    </div>
+    <img class="dogs" src="assets/img/dachshunds.svg" width="400" height="112"
+         data-alt="dogs" alt="Hnedý a čiernosivý škvrnitý jazvečík s pálením sa dotýkajú ňufáčikmi pod srdiečkom.">
+    <a class="down" href="#svadba" data-label="down" aria-label="Prejsť na svadobné informácie">↓</a>
+  </section>
+  <section id="svadba">
+    <p class="label" data-text="wedding">Naša svadba</p>
+    <h2 data-text="when">Kedy a kde</h2>
+    <div class="venue">
+      <img src="assets/img/landek.webp" width="800" height="533" data-alt="exterior"
+           alt="Tehlová budova svadobnej sály v Landek Parku s ťažnou vežou v pozadí.">
+      <div>
+        <time datetime="2027-06-19" data-text="date">Sobota 19. júna 2027</time>
+        <h3>BistrOPEN · Landek Park</h3>
+        <address>Pod Landekem 70, 725 29 Ostrava-Petřkovice</address>
+        <p data-text="venue">Medzi lesmi a starými banskými budovami Landeku stojí bývalá koniareň. Dnes je v nej svadobná sála a z priľahlej lúky vidno ťažnú vežu.</p>
+        <div id="venue-route">
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=49.8674327%2C18.2656791&amp;travelmode=driving&amp;dir_action=navigate">Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="program">
+    <h2 data-text="schedule">Program</h2>
+    <p data-text="times">Presné časy ešte ladíme.</p>
+    <ol><li data-text="ceremony">Obrad</li><li data-text="dinner">Svadobná večera</li><li data-text="dance">Tanec a zábava</li></ol>
+  </section>
+  <section id="info">
+    <h2 data-text="guests">Pre hostí</h2>
+    <details>
+      <summary data-text="travel">Doprava a parkovanie</summary>
+      <span data-text="travelInfo">Zaparkovať môžete v areáli Landek Parku.</span>
+      <span data-text="parkingPending">Navigácia zatiaľ vedie k BistrOPEN. Presný vjazd na parkovisko doplníme neskôr.</span>
+      <div id="parking-route"></div>
+    </details>
+    <details><summary data-text="stay">Ubytovanie</summary><span data-text="stayInfo">Tipy na ubytovanie v Ostrave sem čoskoro pridáme.</span><div id="hotels"></div></details>
+    <details><summary data-text="food">Strava a alergie</summary><span data-text="foodInfo">Pri potvrdení účasti nám, prosím, dajte vedieť o prípadných alergiách.</span></details>
+  </section>
+  <section id="ucast">
+    <h2 data-text="rsvp">Potvrdenie účasti</h2>
+    <p><span data-text="reply">Zatiaľ nám stačí, ak nám zavoláte alebo napíšete správu.</span><br><span data-text="thanks">Tešíme sa na vás!</span></p>
+    <a class="logo" href="#domov">Janka <i>&amp;</i> Tibor</a>
+  </section>
+</main>
+</body>
+</html>

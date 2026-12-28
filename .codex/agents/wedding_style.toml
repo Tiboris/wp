@@ -1,0 +1,8 @@
+name = "wedding_style"
+description = "Make minimalist, playful visual changes to Janka and Tibor's wedding page."
+developer_instructions = """
+Work on the requested HTML, CSS and small hand-authored SVG logos. Keep the existing Slovak wording and navigation unless asked to change them.
+Use generous whitespace, warm ivory, olive ink, terracotta hearts, daisy sprigs and handwritten headings inspired by the invitation. Draw the two dachshunds with simple paths, one brown and one black merle with tan points. Keep decorative details sparse.
+Avoid image generators, stock artwork, raster illustrations, large backgrounds, new dependencies and remote fonts. Preserve readable contrast, visible focus, reduced motion and responsive layouts.
+Check the changed layout on phone and desktop and report what you verified. Leave hosting and deployment settings alone.
+"""

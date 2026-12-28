@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wedding page checks</title>
+<style>
+  body { max-width: 46rem; margin: 3rem auto; padding: 0 1rem; font: 1rem/1.6 system-ui, sans-serif }
+  iframe { position: fixed; top: 0; right: 100%; border: none }
+  .pass { color: #155331 }
+  .fail { color: #a73322 }
+</style>
+<h1>Wedding page checks</h1>
+<p id="status">Running…</p>
+<ul></ul>
+<script type="module">
+const status = document.querySelector('#status');
+const visible = element => element.getClientRects().length > 0;
+let failures = 0;
+
+function check(condition, message) {
+  if (!condition) throw new Error(message);
+}
+
+async function test(frame, width) {
+  const page = frame.contentDocument;
+  const mobile = width <= 700;
+  const button = page.querySelector('header button');
+  const menu = page.querySelector('nav');
+  const fits = () => page.documentElement.scrollWidth <= page.documentElement.clientWidth;
+  await page.fonts.ready;
+  check([...page.fonts].some(font => font.family.includes('Dancing Script') && font.status === 'loaded'), 'Invitation font missing');
+  const sprig = page.createElement('img');
+  sprig.src = 'assets/img/sprig.svg';
+  await sprig.decode();
+  check(page.querySelector('h1').textContent.trim() === 'Janka & Tibor', 'Unexpected name order');
+  check(fits(), 'Horizontal overflow');
+  check([...page.images].every(img => img.naturalWidth), 'Broken image');
+  check(visible(button) === mobile && visible(menu) !== mobile, 'Wrong initial menu state');
+
+  const picker = page.querySelector('#language');
+  check(visible(picker), 'Language selector unavailable');
+  const original = page.documentElement.lang;
+  const choices = page.querySelector('#choices');
+  check(page.querySelectorAll('.venue img').length === 1, 'Expected one venue photo');
+  picker.click();
+  picker.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+  check(choices.hidden && page.activeElement === picker, 'Language picker Escape failed');
+  function choose(code) {
+    picker.click();
+    const option = choices.querySelector('button[value="' + code + '"]');
+    check(visible(option) && fits(), 'Language choices failed ' + code);
+    option.click();
+    check(choices.hidden && option.getAttribute('aria-pressed') === 'true', 'Selection failed ' + code);
+  }
+  try {
+    for (const [code, title] of Object.entries({ 'sk-x-vychod': 'Kedy a dze', cs: 'Kdy a kde', en: 'When and where', sk: 'Kedy a kde' })) {
+      choose(code);
+      if (code === 'sk-x-vychod') await picker.querySelector('img').decode();
+      check(page.documentElement.lang === code && page.querySelector('#svadba h2').textContent === title, 'Language failed ' + code);
+      check(fits() && page.querySelector('.venue address').textContent.includes('Pod Landekem 70'), 'Venue layout failed ' + code);
+      if (mobile) {
+        button.click();
+        check(visible(menu) && fits(), 'Translated menu failed ' + code);
+        button.click();
+      }
+    }
+  } finally { choose(original); }
+
+  if (mobile) {
+    button.click();
+    check(visible(menu) && button.getAttribute('aria-expanded') === 'true' && fits(), 'Menu failed to open or fit');
+    page.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    check(!visible(menu) && page.activeElement === button, 'Escape did not close the menu and restore focus');
+  }
+
+  for (const id of ['svadba', 'program', 'info', 'ucast']) {
+    check(menu.querySelector('a[href="#' + id + '"]'), 'Missing navigation link to ' + id);
+  }
+  for (const link of page.querySelectorAll('a[href^="#"]')) {
+    if (mobile && menu.contains(link)) button.click();
+    check(visible(link) && page.getElementById(link.hash.slice(1)), 'Broken link ' + link.hash);
+    link.click();
+    await new Promise(resolve => setTimeout(resolve, 30));
+    check(frame.contentWindow.location.hash === link.hash, 'Navigation failed for ' + link.hash);
+    check(!mobile || (!visible(menu) && button.getAttribute('aria-expanded') === 'false'), 'Menu stayed open');
+  }
+
+  function checkRoute(selector, destination, gps) {
+    const links = page.querySelectorAll(selector + ' .directions a');
+    check(links.length === 2, 'Missing directions for ' + selector);
+    const waze = new URL(links[0].href);
+    const google = new URL(links[1].href);
+    check(waze.hostname === 'www.waze.com' && waze.searchParams.get(gps ? 'll' : 'q') === destination &&
+      waze.searchParams.get('navigate') === 'yes', 'Invalid Waze route ' + selector);
+    check(google.pathname === '/maps/dir/' && google.searchParams.get('destination') === destination &&
+      google.searchParams.get('travelmode') === 'driving' && google.searchParams.get('dir_action') === 'navigate',
+      'Invalid Google Maps route ' + selector);
+  }
+  const render = frame.contentWindow.renderDirections;
+  const address = page.querySelector('.venue address').textContent;
+  checkRoute('#venue-route', '49.8674327,18.2656791', true);
+  render({ venue: null, parking: null, hotels: [] });
+  checkRoute('#venue-route', address, false);
+  checkRoute('#parking-route', address, false);
+  check(!page.querySelector('#hotels a'), 'Unexpected hotel');
+  // Synthetic coordinates only in this test iframe. Never follow external links.
+  render({ venue: [10, 20], parking: [11, 21], hotels: [
+    { name: 'Test A', gps: [12, 22] }, { name: 'Test B', address: 'A & B' }
+  ] });
+  checkRoute('#venue-route', '10,20', true);
+  checkRoute('#parking-route', '11,21', true);
+  checkRoute('#hotels .destination:first-child', '12,22', true);
+  checkRoute('#hotels .destination:last-child', 'A & B', false);
+  check(page.querySelector('[data-text="parkingPending"]').hidden && page.querySelector('[data-text="stayInfo"]').hidden, 'Outdated directions');
+  const questions = page.querySelectorAll('details');
+  check(questions.length, 'Guest questions missing');
+  for (const item of questions) {
+    const summary = item.querySelector('summary');
+    summary.click();
+    check(item.open && fits(), 'Question failed to open or fit');
+    summary.click();
+    check(!item.open, 'Question failed to close');
+  }
+}
+
+for (const width of [320, 390, 700, 701, 1440]) {
+  const frame = document.createElement('iframe');
+  frame.width = width;
+  frame.height = 800;
+  frame.src = '../index.html';
+  const result = document.createElement('li');
+  document.querySelector('ul').append(result);
+  try {
+    await new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error('Load timeout')), 8000);
+      frame.onload = () => { clearTimeout(timer); resolve(); };
+      document.body.append(frame);
+    });
+    await test(frame, width);
+    result.className = 'pass';
+    result.textContent = width + ' px passed';
+  } catch (error) {
+    failures++;
+    result.className = 'fail';
+    result.textContent = width + ' px failed — ' + error.message;
+  } finally {
+    frame.remove();
+  }
+}
+status.textContent = failures ? failures + ' failed' : 'All widths passed';
+document.body.dataset.result = failures ? 'fail' : 'pass';
+</script>
+</html>
