@@ -34,10 +34,12 @@ In Tiboris/wp, select Settings → Pages → Build and deployment → Source →
 
 ## Vlastné domény
 
-Hlavná adresa je https://tiborzbaliljanku.online/. Pri zmene uprav aj canonical a og:url v index.html.
+Hlavná adresa je https://tiborzbaliljanku.info/. Pri zmene uprav aj canonical a og:url v index.html.
 
-1. Over vlastníctvo domény v nastaveniach GitHub účtu v časti Pages. V [nastaveniach Pages repozitára](https://github.com/Tiboris/wp/settings/pages) ulož do poľa Custom domain hodnotu `tiborzbaliljanku.online`. Pri nasadení cez GitHub Actions sa doména nastavuje priamo na GitHube.
-2. V DNS pre tiborzbaliljanku.online nastav pre koreň domény (@) štyri záznamy typu A podľa [návodu GitHub Pages](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
+1. Over vlastníctvo domény v nastaveniach GitHub účtu v časti Pages. V [nastaveniach Pages repozitára](https://github.com/Tiboris/wp/settings/pages) ulož do poľa Custom domain hodnotu `tiborzbaliljanku.info`. Pri nasadení cez GitHub Actions sa doména nastavuje priamo na GitHube.
+2. V DNS pre tiborzbaliljanku.info nastav pre koreň domény (@) štyri záznamy typu A podľa [návodu GitHub Pages](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
+
+   Vo FORPSI otvor **Editace DNS záznamů**. Pri znaku @ nechaj pole pre názov prázdne. Pri www zadaj cieľ bez bodky na konci. DNS servery ponechaj bez zmeny.
 
    | Typ | Názov | Hodnota |
    | --- | --- | --- |
@@ -47,5 +49,5 @@ Hlavná adresa je https://tiborzbaliljanku.online/. Pri zmene uprav aj canonical
    | A | @ | 185.199.111.153 |
    | CNAME | www | tiboris.github.io |
 
-3. Po vydaní certifikátu zapni Enforce HTTPS v GitHub Pages.
-4. Pre tiborzbaliljanku.cz a tiborzbaliljanku.info vrátane ich www verzií nastav u poskytovateľa presmerovanie HTTP 301 na https://tiborzbaliljanku.online/. Služba musí podporovať HTTPS aj na zdrojových doménach. Samotné DNS presmerovanie adresy v prehliadači nezabezpečí.
+3. Keď GitHub úspešne overí DNS, automaticky vyžiada a nainštaluje certifikát od Let’s Encrypt. Potom v nastaveniach Pages zapni **Enforce HTTPS**.
+4. Pre tiborzbaliljanku.cz a tiborzbaliljanku.online vrátane ich www verzií nastav u poskytovateľa presmerovanie HTTP 301 na https://tiborzbaliljanku.info/. Služba musí podporovať HTTPS aj na zdrojových doménach. Samotné DNS presmerovanie adresy v prehliadači nezabezpečí.
