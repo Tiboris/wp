@@ -22,7 +22,7 @@ document.addEventListener('keydown', event => {
 const language = document.querySelector('#language');
 const choices = document.querySelector('#choices');
 const languages = language.parentElement;
-const defaults = { flag: '🇸🇰', short: 'SK', name: 'Slovenčina', language: 'Jazyk', menu: button.textContent, close: button.dataset.close };
+const defaults = { icon: 'assets/img/folk-heart.svg', short: 'SK', name: 'Po našomu', language: 'Reč', menu: button.textContent, close: button.dataset.close };
 const fields = [];
 for (const [type, property] of Object.entries({ text: 'textContent', label: 'ariaLabel', alt: 'alt' })) {
   for (const element of document.querySelectorAll('[data-' + type + ']')) {
@@ -32,7 +32,8 @@ for (const [type, property] of Object.entries({ text: 'textContent', label: 'ari
   }
 }
 
-const locales = { sk: defaults, ...translations };
+const baseLanguage = document.documentElement.lang;
+const locales = { [baseLanguage]: defaults, ...translations };
 const preference = 'janka-tibor-language';
 let current = defaults;
 
@@ -55,15 +56,15 @@ function showChoices(open) {
 }
 
 function setLanguage(code) {
-  const lang = Object.hasOwn(locales, code) ? code : 'sk-x-vychod';
-  current = { ...defaults, ...locales[lang] };
+  const lang = Object.hasOwn(locales, code) ? code : baseLanguage;
+  current = locales[lang];
   document.documentElement.lang = lang;
   language.replaceChildren(badge(current), current.short);
   language.setAttribute('aria-label', current.language + ' – ' + current.name);
   for (const option of choices.children) {
     option.setAttribute('aria-pressed', String(option.value === lang));
   }
-  for (const { element, property, key } of fields) element[property] = current[key];
+  for (const { element, property, key } of fields) element[property] = current[key] ?? defaults[key];
   toggleMenu(false);
   showChoices(false);
 }

@@ -134,6 +134,7 @@ summary { font-size:24px; cursor:pointer; padding:6px 0 }
 .guest-notes h3 { margin:56px 0 12px; font:600 clamp(30px,5vw,48px)/1.25 var(--script) }
 .guest-notes summary::marker { color:var(--clay) }
 .guest-notes p { margin:12px 0 0 }
+.gift-tools { display:flex; justify-content:center; gap:18px; margin:20px auto }
 .guest-notes a { color:var(--clay); text-decoration:underline; text-underline-offset:4px }
 .guest-notes a:hover { color:inherit }
 .guest-notes [data-text="homeworkRules"] { white-space:pre-line; font-weight:600 }

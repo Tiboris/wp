@@ -6,7 +6,7 @@ Run `./preview.sh` from the project directory and open http://127.0.0.1:8000/ on
 
 In Brave or Chrome, press ⌥⌘I to open DevTools, then ⇧⌘M to toggle the mobile preview.
 
-Edit the Slovak text in index.html. Add the exact ceremony time, schedule, accommodation and transport before sharing. The attendance section currently asks guests to call or message you directly. Add contact details or a link to your preferred RSVP form there.
+Edit the Po našomu text in index.html. Add the exact ceremony time, schedule, accommodation and transport before sharing. The attendance section currently asks guests to call or message you directly. Add contact details or a link to your preferred RSVP form there.
 
 The styling is in assets/css/style.css, the hand-coded logo in assets/img/dachshunds.svg and the mobile menu in assets/js/main.js.
 
@@ -18,7 +18,7 @@ Add one object per hotel in `hotels`. Supply a name and either a full address or
 
 ## Languages and venue
 
-Po našomu is the default for new visitors. Saved language choices take precedence. Standard Slovak is the HTML fallback in index.html. Edit Czech, English and the playful Šariš–Zemplín version (Po našomu) in assets/js/translations.js. To add another language, copy the English entry, change its language code, flag, native name and translations. The header selector is built automatically. For new text, add a data-text key to a leaf element and use that key in each translation. Use data-label for accessible labels and data-alt for images.
+Po našomu is the default for new visitors. Saved language choices take precedence. Use the Po našomu wording in index.html as the source for standard Slovak, Czech and English in assets/js/translations.js. To add another language, copy the English entry, change its language code, flag, native name and translations. The header selector is built automatically. For new text, add a data-text key to a leaf element and use that key in each translation. Use data-label for accessible labels and data-alt for images.
 
 [Exterior photo](https://svatbalandek.cz/images/w/prostredi-stan-800.webp) from Svatba Landek. The address comes from [Svatba Landek](https://svatbalandek.cz/) and the description is based on [the venue gallery](https://svatbalandek.cz/atmosfera/).
 

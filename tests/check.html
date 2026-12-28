@@ -55,6 +55,10 @@ async function test(frame, width) {
   try {
     for (const [code, title] of Object.entries({ 'sk-x-vychod': 'Kedy a dze', cs: 'Kdy a kde', en: 'When and where', sk: 'Kedy a kde' })) {
       choose(code);
+      const gift = page.querySelector('[data-text="giftsHome"]').textContent;
+      const tools = { 'sk-x-vychod': ['flexka', 'mikser'], sk: ['flexka', 'mixér'], cs: ['flexa', 'mixér'], en: ['angle grinder', 'blender'] };
+      check(tools[code].every(word => gift.includes(word)), 'Missing gift joke in ' + code);
+      check(Boolean(picker.querySelector('img')) === (code === 'sk-x-vychod'), 'Wrong language badge ' + code);
       if (code === 'sk-x-vychod') await picker.querySelector('img').decode();
       check(page.documentElement.lang === code && page.querySelector('#svadba h2').textContent === title, 'Language failed ' + code);
       check(fits() && page.querySelector('.venue address').textContent.includes('Pod Landekem 70'), 'Venue layout failed ' + code);
