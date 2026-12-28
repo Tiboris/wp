@@ -66,6 +66,7 @@ section { padding:clamp(64px,9vw,140px) 6%; text-align:center }
   pointer-events:none;
 }
 #domov::after { left:auto; right:3vw; transform:translateY(-45%) scaleX(-1) }
+.invitation { display:contents }
 .dogs { width:min(57vw,320px); height:auto }
 .label { display:flex; align-items:center; justify-content:center; gap:18px; text-transform:uppercase; font-weight:600; letter-spacing:.3em; font-size:12px; margin:0 }
 .label:before,.label:after { content:""; height:1px; width:48px; background:#c77d5e }
@@ -151,11 +152,25 @@ summary { font-size:24px; cursor:pointer; padding:6px 0 }
   header .logo { font-size:30px }
   nav { position:absolute; top:100%; left:0; width:100%; flex-direction:column; padding:24px; background:#fcf7ea; box-shadow:0 12px 16px #302e1912 }
   nav a { padding:10px }
-  #domov { padding-top:88px; gap:5vh }
-  h1 { font-size:13vw; margin:18px 0 }
-  #domov::before,#domov::after { top:auto; bottom:4%; width:min(17vw,12vh); transform:none }
-  #domov::after { transform:scaleX(-1) }
-  .intro { max-width:260px; line-height:1.45 }
+  #domov { padding:108px 0 }
+  #domov::before,#domov::after { content:none }
+  .invitation { display:grid; justify-items:center; gap:7vw; width:100%; padding:0 20%; position:relative }
+  .invitation::before,.invitation::after {
+    content:"";
+    position:absolute;
+    inset:-4vw auto -4vw 1%;
+    width:17%;
+    background:url("../img/sprig.svg") center/100% 50% repeat-y;
+    background-position:top;
+    pointer-events:none;
+  }
+  .invitation::after { left:auto; right:1%; transform:scaleX(-1) }
+  .invitation > div { min-width:0; width:100% }
+  .invitation .label { font-size:clamp(10px,2.7vw,12px); letter-spacing:.16em; gap:2vw; text-wrap:balance }
+  .invitation .label::before,.invitation .label::after { width:5vw }
+  h1 { font-size:10vw; margin:4vw 0 }
+  .intro { font-size:min(5.8vw,30px) }
+  .welcome { font-size:min(5vw,22px); margin-top:4vw; text-wrap:balance }
   .venue { flex-direction:column }
   .venue img { width:min(100%,480px) }
   .venue > div { text-align:center }
