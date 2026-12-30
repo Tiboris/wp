@@ -137,6 +137,22 @@ summary { font-size:24px; cursor:pointer; padding:6px 0 }
 .gift-tools { display:flex; justify-content:center; gap:18px; margin:20px auto }
 .guest-notes a { color:var(--clay); text-decoration:underline; text-underline-offset:4px }
 .guest-notes a:hover { color:inherit }
+.playlists { margin:18px 0 }
+.playlists a {
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  min-height:44px;
+  padding:8px 14px;
+  border:1px solid #79724f;
+  border-radius:30px;
+  color:inherit;
+  font-size:15px;
+  font-weight:600;
+  text-decoration:none;
+}
+.playlists svg { flex:none }
+.playlists a:hover { background:#f4e9d5 }
 .guest-notes [data-text="homeworkRules"] { white-space:pre-line; font-weight:600 }
 .guest-notes iframe { display:block; width:100%; min-height:200px; aspect-ratio:16/9; border:0; border-radius:12px; margin-top:20px }
 #ucast { background:#32331e; color:#fcf7ea }
