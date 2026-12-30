@@ -110,6 +110,22 @@ async function test(frame, width) {
   const render = frame.contentWindow.renderDirections;
   const address = page.querySelector('.venue address').textContent;
   checkRoute('#venue-route', '49.8674327,18.2656791', true);
+  checkRoute('#parking-route', '49.8677229,18.2632598', true);
+  checkRoute('#hotels .destination:first-child', '49.868159,18.2631974', true);
+  checkRoute('#hotels .destination:last-child', '49.867165,18.253088', true);
+  check(page.querySelector('[data-text="parkingPending"]').hidden, 'Outdated parking notice');
+  const questions = page.querySelectorAll('details');
+  check(questions.length, 'Guest questions missing');
+  for (const item of questions) {
+    const summary = item.querySelector('summary');
+    summary.click();
+    if (item.contains(page.querySelector('#hotels'))) {
+      check(visible(page.querySelector('[data-text="stayInfo"]')), 'Accommodation update hidden');
+    }
+    check(item.open && fits(), 'Question failed to open or fit');
+    summary.click();
+    check(!item.open, 'Question failed to close');
+  }
   render({ venue: null, parking: null, hotels: [] });
   checkRoute('#venue-route', address, false);
   checkRoute('#parking-route', address, false);
@@ -122,16 +138,8 @@ async function test(frame, width) {
   checkRoute('#parking-route', '11,21', true);
   checkRoute('#hotels .destination:first-child', '12,22', true);
   checkRoute('#hotels .destination:last-child', 'A & B', false);
-  check(page.querySelector('[data-text="parkingPending"]').hidden && page.querySelector('[data-text="stayInfo"]').hidden, 'Outdated directions');
-  const questions = page.querySelectorAll('details');
-  check(questions.length, 'Guest questions missing');
-  for (const item of questions) {
-    const summary = item.querySelector('summary');
-    summary.click();
-    check(item.open && fits(), 'Question failed to open or fit');
-    summary.click();
-    check(!item.open, 'Question failed to close');
-  }
+  check(page.querySelector('[data-text="parkingPending"]').hidden && !page.querySelector('[data-text="stayInfo"]').hidden, 'Outdated directions');
+
 }
 
 for (const width of [320, 390, 700, 701, 1440]) {

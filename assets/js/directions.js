@@ -55,7 +55,6 @@ function renderDirections(config) {
     block.append(links);
     hotels.append(block);
   }
-  document.querySelector('[data-text="stayInfo"]').hidden = hotels.childElementCount > 0;
 }
 
 renderDirections(pins);
