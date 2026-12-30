@@ -6,11 +6,12 @@
   <link rel="canonical" href="https://tiborzbaliljanku.info/">
   <meta property="og:url" content="https://tiborzbaliljanku.info/">
   <title data-text="title">Janka &amp; Tibor | Naše vešeľe</title>
-  <link rel="stylesheet" href="assets/css/style.css?v=8">
-  <script defer src="assets/js/translations.js?v=6"></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=9">
+  <script defer src="assets/js/translations.js?v=8"></script>
   <script defer src="assets/js/main.js?v=6"></script>
   <script defer src="assets/js/pins.js"></script>
   <script defer src="assets/js/directions.js"></script>
+  <script defer src="assets/js/invitations.js?v=5"></script>
 </head>
 <body>
 <header>
@@ -122,7 +123,22 @@ Hej, caly text.
   </section>
   <section id="ucast">
     <h2 data-text="rsvp">Ta pridzece?</h2>
-    <p><span data-text="reply">Brinkňice nam abo napišce, žebi zme znali, s kim mame ratac.</span><br><span data-text="thanks">Tešime še na vas šickich!</span></p>
+    <p data-text="reply">Na potvrdzeňe učasci zadaj kod.</p>
+    <form id="invite-form" autocomplete="off">
+      <label for="invite-code" data-text="inviteCode">Kod od Janky a Tibora</label>
+      <input id="invite-code" type="text" required autocapitalize="none" spellcheck="false">
+      <button type="submit" data-text="inviteSubmit">Pokračovac</button>
+      <p id="invite-error" role="alert" data-text="inviteError" hidden>Kod ňešedzi. Skontroluj ho a skus ešči raz.</p>
+      <p id="invite-unavailable" role="alert" data-text="inviteUnavailable" hidden>Ňepodarilo še otvoric pozvanku. Skus ešči raz abo nam napiš.</p>
+    </form>
+    <dialog id="invite-dialog" aria-labelledby="invite-greeting">
+      <p id="invite-greeting" lang="sk"></p>
+      <a id="invite-link" target="_blank" rel="noopener noreferrer" data-text="inviteLink">Otvoric formular</a>
+      <form method="dialog">
+        <button data-text="inviteClose">Zavrec</button>
+      </form>
+    </dialog>
+    <p data-text="thanks">Tešime še na vas šickich!</p>
     <a class="logo" href="#domov">Janka <i>&amp;</i> Tibor</a>
   </section>
 </main>

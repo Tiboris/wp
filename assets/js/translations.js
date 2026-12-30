@@ -50,7 +50,13 @@ const translations = {
     noteIdeas: "Môže to byť rada do manželstva, prianie, predpoveď, spoločná spomienka alebo niečo, na čom sa o rok poriadne zasmejeme.",
     noteEnd: "Premysli si to pokojne už teraz. Po piatom poháriku prichádzajú veľké myšlienky, len potom už nikto nevie prečítať, čo si napísal.",
     rsvp: "Potvrdenie účasti",
-    reply: "Zatiaľ nám stačí, ak nám zavoláte alebo napíšete správu.",
+    reply: "Na potvrdenie účasti zadaj kód.",
+    inviteCode: "Kód od Janky a Tibora",
+    inviteSubmit: "Pokračovať",
+    inviteError: "Kód nesedí. Skontroluj ho a skús to znova.",
+    inviteUnavailable: "Pozvánku sa nepodarilo otvoriť. Skús to znova alebo nám napíš.",
+    inviteLink: "Otvoriť formulár",
+    inviteClose: "Zavrieť",
     thanks: "Tešíme sa na vás!",
     home: "Janka a Tibor, domov",
     nav: "Hlavná navigácia",
@@ -99,7 +105,13 @@ const translations = {
     noteIntro: "Na svatbě tě poprosíme o pár slov, která si přečteme až na naše první výročí.",
     noteIdeas: "Může to být rada do manželství, přání, předpověď, společná vzpomínka nebo něco, čemu se za rok pořádně zasmějeme.",
     noteEnd: "Klidně si to promysli už teď. Po páté skleničce sice přicházejí velké myšlenky, ale pak už nikdo nepřečte, co jsi napsal.",
-    rsvp: 'Potvrzení účasti', reply: 'Zatím nám stačí, když nám zavoláte nebo napíšete zprávu.', thanks: 'Těšíme se na vás!'
+    rsvp: 'Potvrzení účasti', reply: "Pro potvrzení účasti zadej kód.",
+    inviteCode: "Kód od Janky a Tibora",
+    inviteSubmit: "Pokračovat",
+    inviteError: "Kód nesedí. Zkontroluj ho a zkus to znovu.",
+    inviteUnavailable: "Pozvánku se nepodařilo otevřít. Zkus to znovu nebo nám napiš.",
+    inviteLink: "Otevřít formulář",
+    inviteClose: "Zavřít", thanks: 'Těšíme se na vás!'
   },
   en: {
     flag: '🇬🇧', short: 'EN', name: 'English', language: 'Language', close: 'Close', menu: 'Menu',
@@ -142,6 +154,12 @@ const translations = {
     noteIntro: "At the wedding, we’ll ask you to write us a few words. We’ll wait until our first anniversary to read them.",
     noteIdeas: "Share some marriage advice, a wish, a prediction, a favourite memory or something that’ll make us laugh a year from now.",
     noteEnd: "Feel free to think it over now. The best ideas may come after your fifth drink, but by then nobody can read what you wrote.",
-    rsvp: 'RSVP', reply: 'For now, just call us or send us a message.', thanks: 'We can’t wait to see you!'
+    rsvp: 'RSVP', reply: "Enter your invitation code to RSVP.",
+    inviteCode: "Code from Janka & Tibor",
+    inviteSubmit: "Continue",
+    inviteError: "That code didn’t match. Check it and try again.",
+    inviteUnavailable: "We couldn’t open your invitation. Try again or send us a message.",
+    inviteLink: "Open form",
+    inviteClose: "Close", thanks: 'We can’t wait to see you!'
   }
 };

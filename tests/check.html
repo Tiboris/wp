@@ -39,6 +39,13 @@ async function test(frame, width) {
 
   const picker = page.querySelector('#language');
   check(visible(picker), 'Language selector unavailable');
+  const codeInput = page.querySelector('#invite-code');
+  for (const value of ['ABCD', 'ABCD1234', 'Žltá lúka']) {
+    codeInput.value = value;
+    codeInput.dispatchEvent(new InputEvent('input', { bubbles: true }));
+    check(codeInput.value === value, 'Invitation input changed the typed code');
+  }
+  codeInput.value = '';
   const original = page.documentElement.lang;
   const choices = page.querySelector('#choices');
   check(page.querySelectorAll('.venue img').length === 1, 'Expected one venue photo');

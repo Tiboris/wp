@@ -6,7 +6,13 @@ Run `./preview.sh` from the project directory and open http://127.0.0.1:8000/ on
 
 In Brave or Chrome, press ⌥⌘I to open DevTools, then ⇧⌘M to toggle the mobile preview.
 
-Edit the Po našomu text in index.html. Add the exact ceremony time, schedule, accommodation and transport before sharing. The attendance section currently asks guests to call or message you directly. Add contact details or a link to your preferred RSVP form there.
+Edit the Po našomu text in index.html. Add the exact ceremony time, schedule, accommodation and transport before sharing. All guests use one shared code. The RSVP dialog opens Google Forms in a new tab. The site sends no click notifications. Check submitted RSVPs in the form’s Responses tab. The form URL and greeting are encrypted in assets/invitations.json. Use HTTPS or localhost for Web Crypto. The file is public, so short codes can be guessed offline and anyone who unlocks the link can share it.
+
+## Updating invitations on macOS
+
+Keep a private JSON array outside the project. Each object needs three string fields, `code`, `url` and `greeting`. Keep one object in the array for the shared invitation. Include every active invitation if you later add individual codes. Use unique nonempty words or phrases of any length, including accented letters. Spaces, hyphens and case are ignored. Prefer long random codes for future invitations.
+
+Run `swift tools/invitations.swift < ~/invitations-private.json` from the project root to replace the encrypted bundle. Publish only the encrypted file with the site. Removing a code cannot revoke a previously shared Google Forms link.
 
 The styling is in assets/css/style.css, the hand-coded logo in assets/img/dachshunds.svg and the mobile menu in assets/js/main.js.
 
@@ -51,3 +57,13 @@ Hlavná adresa je https://tiborzbaliljanku.info/. Pri zmene uprav aj canonical a
 
 3. Keď GitHub úspešne overí DNS, automaticky vyžiada a nainštaluje certifikát od Let’s Encrypt. Potom v nastaveniach Pages zapni **Enforce HTTPS**.
 4. Pre tiborzbaliljanku.cz a tiborzbaliljanku.online vrátane ich www verzií nastav u poskytovateľa presmerovanie HTTP 301 na https://tiborzbaliljanku.info/. Služba musí podporovať HTTPS aj na zdrojových doménach. Samotné DNS presmerovanie adresy v prehliadači nezabezpečí.
+
+## RSVP notifications from Google Sheets
+
+Open Apps Script from the linked response spreadsheet or from the form itself. Copy [tools/rsvp-telegram.gs](tools/rsvp-telegram.gs) into the editor. Only trusted editors should have access to this spreadsheet and its script.
+
+1. In Project Settings → Script Properties, set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID. Keep both out of the repository.
+2. Run testTelegram and authorize the script. It sends a test message to the group.
+3. In Triggers → Add Trigger select onRsvpSubmit, Head, From spreadsheet or From form, On form submit. Save once. No web app deployment is needed.
+
+Install only one trigger to avoid duplicates. The message includes the name, attendance and submission time. Guests who accept also get an accommodation summary, including arrival and departure when requested. Unrecognized answer labels are shown as entered. Opening the form or editing spreadsheet cells does not trigger a message.
